@@ -1,0 +1,25 @@
+{
+"short_name": "Terminal",
+"name": "Voting Terminal 22-A",
+"icons": [
+{
+"src": "https://www.google.com/search?q=https://cdn-icons-png.flaticon.com/512/25/25657.png",
+"type": "image/png",
+"sizes": "512x512",
+"purpose": "any"
+},
+{
+"src": "https://www.google.com/search?q=https://cdn-icons-png.flaticon.com/512/25/25657.png",
+"type": "image/png",
+"sizes": "512x512",
+"purpose": "maskable"
+}
+],
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#000000",
+"theme_color": "#000000",
+"description": "Procedural voting interface for Terminal 22-A."
+}

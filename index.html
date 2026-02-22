@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Terminal 22-A</title>
+    
+    <meta name="theme-color" content="#000000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { border-radius: 0 !important; -webkit-tap-highlight-color: transparent; user-select: none; }
+        body { background-color: #000000; color: #ffffff; margin: 0; padding: 0; font-family: sans-serif; overflow: hidden; }
+        .btn-red { background-color: #b81d1d; }
+        .btn-gray { background-color: #555555; }
+        .btn-confirm { border: 2px solid #dddddd; color: #dddddd; background: transparent; }
+        .btn-disabled { border: 2px solid #333333; color: #444444; background: transparent; }
+    </style>
+</head>
+<body class="uppercase tracking-widest">
+
+    <div id="app-root" class="h-[100dvh] w-full bg-[#141414] flex flex-col p-8 box-border"></div>
+
+    <script>
+        // SERVICE WORKER REGISTRATION (Required for Android "Install" prompt)
+        if ('serviceWorker' in navigator) {
+            const sw = 'data:application/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGV2ID0+IGV2LnJlc3BvbmRXaXRoKGZldGNoKGV2LnJlcXVlc3QpKSk7';
+            navigator.serviceWorker.register(`data:application/javascript;base64,${sw.split(',')[1]}`);
+        }
+
+        let selectedId = null;
+        let isSubmitted = false;
+        const participants = ['2261', '2262', '2263', '2264', '2265', '2266', '2267'];
+
+        function render() {
+            const root = document.getElementById('app-root');
+            if (isSubmitted) {
+                root.innerHTML = `<div class="flex-1 flex flex-col items-center justify-center text-center">
+                    <div class="w-full border border-[#333333] p-10 bg-[#121212]">
+                        <h1 class="text-xl mb-4 font-bold text-white tracking-[0.2em]">VOTE REGISTERED</h1>
+                        <p class="text-xs text-[#888888]">PARTICIPANT ${selectedId} SELECTED</p>
+                        <div class="mt-10 h-px w-full bg-[#333333]"></div>
+                        <p class="mt-6 text-[10px] text-[#555555]">SYSTEM LOCKED • AWAITING INSTRUCTIONS</p>
+                    </div>
+                </div>`;
+                return;
+            }
+
+            root.innerHTML = `
+                <div class="flex-1 flex flex-col justify-center gap-[12px]">
+                    ${participants.map(id => `
+                        <button onclick="selectId('${id}')" 
+                            class="w-full py-5 text-xl font-bold tracking-[0.3em] ${selectedId === id ? 'btn-gray text-[#dddddd]' : 'btn-red text-white'}">
+                            [ ${id} ]
+                        </button>`).join('')}
+                </div>
+                <div class="mt-10 flex flex-col items-center">
+                    <button onclick="submitVote()" ${!selectedId ? 'disabled' : ''}
+                        class="w-full py-5 text-lg font-bold tracking-[0.2em] ${!selectedId ? 'btn-disabled' : 'btn-confirm active:bg-white active:text-black'}">
+                        CONFIRM VOTE
+                    </button>
+                    <p class="text-center text-[#777777] text-[10px] mt-6 leading-relaxed">ONCE SUBMITTED, VOTE<br>CANNOT BE CHANGED.</p>
+                </div>`;
+        }
+        window.selectId = (id) => { selectedId = id; render(); };
+        window.submitVote = () => { if(selectedId) { isSubmitted = true; render(); } };
+        render();
+    </script>
+</body>
+</html>
